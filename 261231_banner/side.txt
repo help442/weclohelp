@@ -41,7 +41,8 @@ function run(){raf=0;
  if(w<992||bw<MIN){a.className='';return}
  bw=Math.floor(bw);a.style.width=bw+'px';a.style.left=Math.round(w/2+BODY/2+GAP)+'px';
  /* 상단 메뉴가 펼쳐져 있으면 그 아래로 내려옵니다 */
- var hd=document.querySelector('._fixed_header_section'),hb=hd&&hd.offsetWidth?hd.getBoundingClientRect().bottom:0,top=Math.round(Math.max(hb+24,(h-90-bw*RATIO)/2+40)),ok=top+bw*RATIO<=h-16;
+ var hb=0;[].forEach.call(document.querySelectorAll('#doz_header,#doz_header_wrap,#inline_header_normal,._fixed_header_section,#s20260924a52634a6b7db7'),function(e){if(e.offsetWidth)hb=Math.max(hb,e.getBoundingClientRect().bottom)});if(hb>h*.6)hb=0;
+ var top=Math.round(Math.max(hb+24,(h-90-bw*RATIO)/2+40)),ok=top+bw*RATIO<=h-16;
  a.style.top=top+'px';
  if(!m.src)m.src=IMG;
  a.classList.add('fit');a.classList.toggle('show',ok&&!clash())}
