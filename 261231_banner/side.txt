@@ -3,7 +3,7 @@
      · 이미지 교체: 아래 IMG 주소만 바꾸세요 (가로 540px × 세로 1572px, 비율이 달라지면 RATIO도 수정)
      · 노출 종료: 아래 END 날짜가 되면 자동으로 사라집니다 -->
 <style>
-#wl-side{position:fixed;z-index:90;display:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#wl-side{position:fixed;z-index:90;display:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s,top .25s}
 #wl-side.fit{display:block}#wl-side.show{opacity:1;visibility:visible}
 #wl-side img{display:block;width:100%;height:auto;margin:0;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.16);transition:transform .2s}
 #wl-side:hover img{transform:translateY(-3px)}
@@ -40,10 +40,13 @@ function run(){raf=0;
  var bw=Math.min(MAX,free-GAP-EDGE,(h-270)/RATIO);
  if(w<992||bw<MIN){a.className='';return}
  bw=Math.floor(bw);a.style.width=bw+'px';a.style.left=Math.round(w/2+BODY/2+GAP)+'px';
- a.style.top=Math.round(Math.max(150,(h-90-bw*RATIO)/2+40))+'px';
+ /* 상단 메뉴가 펼쳐져 있으면 그 아래로 내려옵니다 */
+ var hd=document.querySelector('._fixed_header_section'),hb=hd&&hd.offsetWidth?hd.getBoundingClientRect().bottom:0,top=Math.round(Math.max(hb+24,(h-90-bw*RATIO)/2+40)),ok=top+bw*RATIO<=h-16;
+ a.style.top=top+'px';
  if(!m.src)m.src=IMG;
- a.classList.add('fit');a.classList.toggle('show',!clash())}
-function ask(){if(!raf)raf=requestAnimationFrame(run)}
+ a.classList.add('fit');a.classList.toggle('show',ok&&!clash())}
+var late=0;
+function ask(){if(!raf)raf=requestAnimationFrame(run);clearTimeout(late);late=setTimeout(run,400)}
 function start(){document.body.appendChild(a);run();addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);m.addEventListener('load',ask);setTimeout(ask,1500);setTimeout(ask,4000)}
 document.body?start():addEventListener('DOMContentLoaded',start);
 })();
