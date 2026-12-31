@@ -1,0 +1,50 @@
+<!-- [우측 플로팅 배너] 레터링 특가 프로모션 (2026-12-31)
+     · PC에서 오른쪽에 빈 공간이 있을 때만 보입니다 (메인, 프로모션 페이지, 결제, 모바일 제외)
+     · 이미지 교체: 아래 IMG 주소만 바꾸세요 (가로 540px × 세로 1572px, 비율이 달라지면 RATIO도 수정)
+     · 노출 종료: 아래 END 날짜가 되면 자동으로 사라집니다 -->
+<style>
+#wl-side{position:fixed;z-index:90;display:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#wl-side.fit{display:block}#wl-side.show{opacity:1;visibility:visible}
+#wl-side img{display:block;width:100%;height:auto;margin:0;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.16);transition:transform .2s}
+#wl-side:hover img{transform:translateY(-3px)}
+#wl-side:focus-visible{outline:3px solid #2f6bff;outline-offset:3px;border-radius:10px}
+@media(max-width:991px){#wl-side{display:none!important}}
+@media(prefers-reduced-motion:reduce){#wl-side,#wl-side img{transition:none}}
+</style>
+<script>
+(function(){
+var IMG='https://cdn.jsdelivr.net/gh/help442/weclohelp@6197142914275432e6f5b07ede8d83ce8fc8c2d9/261231_banner/side.webp',LINK='/427',RATIO=1572/540,END='2027-01-25T00:00:00+09:00';
+var ALT='레터링 맨투맨 & 후드 29,900원, 앞면 인쇄비 포함. 2장 이상 구매하면 최대 24% 할인, 후드·맨투맨 교차 가능, 디자인 달라도 무조건 할인. 프로모션 보러가기';
+if(window.__wlSide)return;
+var p=location.pathname.replace(/\/+$/,'');
+if(p===''||p==='/index'||p==='/427'||/^\/(admin|shop_payment|shop_order|login)/.test(p)||window.self!==window.top)return;
+if(Date.now()>=Date.parse(END))return;
+window.__wlSide=1;
+var a=document.createElement('a'),m=new Image();a.id='wl-side';a.href=LINK;m.alt=ALT;a.appendChild(m);
+var raf=0;
+/* 본문 오른쪽 끝: 사이트 공통 폭 1328px, 콘텐츠 게시판은 1376px */
+var BODY=/^\/print-note/.test(p)?1376:1328,GAP=24,EDGE=16,MIN=150,MAX=180;
+function clash(){
+ var r=a.getBoundingClientRect(),xs=[r.left+4,r.left+r.width/2,r.right-4],w=innerWidth;
+ for(var i=0;i<7;i++)for(var j=0;j<3;j++){
+  var y=r.top+r.height*i/6;if(y<0||y>=innerHeight)continue;
+  var es=document.elementsFromPoint(xs[j],Math.min(y,innerHeight-1));
+  for(var k=0;k<es.length;k++){var e=es[k];if(e===a||a.contains(e))continue;
+   if(e.closest&&e.closest('#channel-io,#ch-plugin,.vreview-overlay-modal'))continue;
+   var b=e.getBoundingClientRect();
+   if(/^(IMG|VIDEO|IFRAME|INPUT|TEXTAREA|SELECT|BUTTON|A|P|SPAN|H[1-6]|TD)$/.test(e.tagName)&&b.width<w*.85&&b.width>4)return true;
+   if(e.id==='s2026040634f332d089278')return true}}
+ return false}
+function run(){raf=0;
+ var w=document.documentElement.clientWidth,h=innerHeight,free=(w-BODY)/2;
+ var bw=Math.min(MAX,free-GAP-EDGE,(h-270)/RATIO);
+ if(w<992||bw<MIN){a.className='';return}
+ bw=Math.floor(bw);a.style.width=bw+'px';a.style.left=Math.round(w/2+BODY/2+GAP)+'px';
+ a.style.top=Math.round(Math.max(150,(h-90-bw*RATIO)/2+40))+'px';
+ if(!m.src)m.src=IMG;
+ a.classList.add('fit');a.classList.toggle('show',!clash())}
+function ask(){if(!raf)raf=requestAnimationFrame(run)}
+function start(){document.body.appendChild(a);run();addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);m.addEventListener('load',ask);setTimeout(ask,1500);setTimeout(ask,4000)}
+document.body?start():addEventListener('DOMContentLoaded',start);
+})();
+</script>
